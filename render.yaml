@@ -1,0 +1,25 @@
+# One-click deploy on Render: New > Blueprint > pick your GitHub repo.
+# A persistent disk needs a paid instance (starter). Free instances lose data on restart.
+services:
+  - type: web
+    name: cricketrise
+    runtime: node
+    plan: starter
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: DATA_DIR
+        value: /var/data
+      - key: JWT_SECRET
+        generateValue: true
+      - key: SEED            # "on" = sample players/coaches/tournaments with demo logins. Change to "off" before real players join.
+        value: "on"
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+    disk:
+      name: cricketrise-data
+      mountPath: /var/data
+      sizeGB: 2

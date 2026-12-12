@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<title>CricketRise – From Village to Professional Cricket</title>
+<meta name="claude:search" content="CricketRise is a cricket talent platform for village players in India. Players register, build profiles, add videos, find coaches, join tournaments and follow a career roadmap; coaches, scouts and admins have their own dashboards. Dark green and black sports design; sample data included.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark;--bg:#07100b;--bg2:#0d1a12;--card:#12231a;--line:#21402e;--tx:#f2f7f3;--mut:#9db8a7;--g:#1f9d55;--g2:#0e6b36;--acc:#f5c542}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){color-scheme:light;--bg:#f3f7f4;--bg2:#e6efe9;--card:#fff;--line:#c9dccf;--tx:#0b1a12;--mut:#47624f;--g:#14803f;--g2:#0e6b36}}
+:root[data-theme="dark"]{color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg2);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px;padding:10px 16px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:20px;cursor:pointer;margin-right:auto}.logo b{color:var(--g)}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+button,.btn{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--tx);padding:8px 14px;border-radius:10px}
+button:hover{border-color:var(--g)}
+.p{background:var(--g);border-color:var(--g);color:#fff;font-weight:600}.p:hover{background:var(--g2)}
+.on{background:var(--g2);border-color:var(--g);color:#fff}
+.d{border-color:#a33;color:#f88}
+main{max-width:1100px;margin:0 auto;padding:16px}
+.hero{border-radius:20px;padding:56px 24px;text-align:center;border:1px solid var(--line);background:radial-gradient(ellipse at 50% 120%,#1f9d55 0,transparent 55%),repeating-linear-gradient(90deg,#0b2a18 0 40px,#0e3520 40px 80px);color:#fff}
+.hero h1{font-size:clamp(28px,6vw,52px);margin:0 0 8px}.hero p{max-width:640px;margin:8px auto;color:#d6eadc}
+.slogan{color:var(--acc);font-weight:700}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));margin:16px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;animation:in .4s both}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card h3{margin:0 0 6px}.mut{color:var(--mut);font-size:14px}
+.tag{display:inline-block;font-size:12px;padding:2px 9px;border-radius:99px;background:var(--bg2);border:1px solid var(--line);margin:2px 2px 2px 0}
+.ok{color:var(--g)}
+h2{margin:24px 0 8px}
+input,select,textarea{font:inherit;width:100%;padding:9px 11px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--tx)}
+label{display:block;font-size:13px;color:var(--mut);margin:8px 0 3px}
+form.f{display:grid;gap:0 12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+form.f .w{grid-column:1/-1}
+.bar{height:10px;border-radius:9px;background:var(--bg2);overflow:hidden;border:1px solid var(--line)}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--g2),var(--acc))}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1;min-width:130px}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.step{display:flex;gap:12px}.num{flex:none;width:36px;height:36px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-weight:700}
+.big{font-size:30px;font-weight:800;color:var(--g)}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--g2);color:#fff;padding:10px 18px;border-radius:10px;display:none;z-index:40}
+footer{text-align:center;color:var(--mut);padding:24px;font-size:14px}
+</style>
+</head>
+<body>
+<header><div class="logo" onclick="go('home')"><img src="/img/logo.svg" alt="CricketRise logo" height="38" style="vertical-align:middle"> Cricket<b>Rise</b></div><img src="/img/hca-logo.png" alt="HCA" height="36" onerror="this.style.display='none'"><nav id="nav"></nav></header>
+<main id="app"></main>
+<footer><div style="margin-bottom:10px"><img src="/img/hca-logo.png" alt="HCA" height="46" onerror="this.style.display='none'"> <img src="/img/logo.svg" alt="" height="46"></div>CricketRise – Talent Has No Boundaries. Every Village Deserves a Champion.</footer>
+<div id="toast"></div>
+<script>
+var DB,cur='home',tab='',TS='Batting',F={};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var uid=function(){return Math.random().toString(36).slice(2,9)};
+var $=function(s){return document.querySelector(s)};
+var ROLES=['Batsman','Bowler','All-rounder','Wicketkeeper'];
+var STAGES=['Village cricket','Local tournaments','Academy & coaching','District selection','State competitions','National level','Professional'];
+var ROAD=[
+['Village-level cricket','Anyone, any age. Just a bat, a ball and the will to play.','Play regularly with your village team and note your scores.','Build basics: stance, grip, line and length, fitness. Ask elders to record your matches.'],
+['Local tournaments','Open to all, usually age-group based (U-14, U-16, U-19, open).','Entry through club or village team. Good scores get you noticed by organisers and coaches.','Play as many matches as you can, keep a scorebook, record videos.'],
+['Cricket academies and coaching','Open to most ages; many academies hold trials and offer scholarships.','Trials: batting, bowling, fielding and fitness tests.','Learn proper technique, strength and conditioning, and match awareness.'],
+['District-level selections','Registered with the District Cricket Association; age proof and school or club record needed.','District trials, then selection for U-14, U-16, U-19, U-23 or senior teams.','Strong match stats, fitness test readiness, and a proven record in local tournaments.'],
+['State-level competitions','Selected from district teams; age group rules are set by the state association.','State camps and selection matches; scouts attend these.','Play district tournaments well, build stamina, and learn video review.'],
+['National-level opportunities','Chosen from state teams; age groups include U-16, U-19, U-23 and India A.','National tournaments, zonal teams, and BCCI age-group events.','Elite fitness, mental strength, and consistent state performances.'],
+['Professional cricket pathways','Domestic first-class cricket, IPL or WPL auctions and national selection.','Performances in Ranji Trophy, Vijay Hazare and T20 events, plus auctions.','Stay injury free, work with specialist coaches, and manage your career and finances.']];
+var TRAIN={Batting:[['Beginner','Stance and grip: 15 minutes daily','Drop-feed front-foot drives: 6 balls x 5 sets','Shadow batting before a mirror'],['Intermediate','Throwdowns on a good-length ball','Practice leaving outside off','Rotate strike drill: singles only for 20 balls'],['Advanced','Net sessions against pace and spin','Death-over hitting: 30 balls per session','Chase simulation with target and pressure']],
+Bowling:[['Beginner','Run-up and rhythm: 10 runs without a ball','Target practice on a good-length spot','Basic seam or finger position'],['Intermediate','Six-ball over, one plan each ball','Yorker practice with a shoe as a target','Variations: slower ball, wide yorker'],['Advanced','Bowl to a field plan','Spell workload management','Video review of action and release']],
+Fielding:[['Beginner','Catching with a tennis ball against a wall','Ground fielding, long barrier','Underarm and overarm throwing'],['Intermediate','High catches under the sun','Direct hit practice at stumps','Slip catching reaction drill'],['Advanced','Dive and catch on the boundary','Relay throws','Wicketkeeping footwork and standing up']],
+Fitness:[['Beginner','Morning jog 20 minutes','Push-ups, squats, plank: 3 sets','Stretching after every session'],['Intermediate','Interval sprints 20 m x 10','Core and leg strength twice a week','Skipping rope 10 minutes'],['Advanced','Yo-Yo test practice','Strength plan with a trainer','Sleep 8 hours, eat protein: dal, eggs, milk, sprouts']],
+Mental:[['Beginner','Set one small goal per match','Deep breathing before batting','Learn from failure, not fear it'],['Intermediate','Visualise your innings the night before','Routine between balls: breathe, watch, plan','Stay in the present ball'],['Advanced','Read the game situation','Handle pressure with a trigger word','Match strategy: powerplay, middle overs, death']]};
+function seed(){
+var P=function(n,a,v,d,s,r,b,w,e,m,ru,wk,vd,ver,st){return{id:uid(),role:'player',name:n,email:n.split(' ')[0].toLowerCase()+'@demo.in',pass:'demo123',age:a,village:v,district:d,state:s,prole:r,bat:b,bowl:w,exp:e,matches:m,runs:ru,wkts:wk,videos:vd?[vd]:[],ach:'',verified:ver,stage:st}};
+var C=function(n,c,d,s,x,cert,mo,sp,ph,fee){return{id:uid(),role:'coach',name:n,email:n.split(' ')[1].toLowerCase()+'@coach.in',pass:'demo123',city:c,district:d,state:s,exp:x,cert:cert,mode:mo,spec:sp,phone:ph,fee:fee,verified:true}};
+var us=[
+{id:'admin',role:'admin',name:'CricketRise Admin',email:'admin@cricketrise.in',pass:'admin123',verified:true},
+{id:'p1',role:'player',name:'Ravi Kumar',email:'player@demo.in',pass:'demo123',age:17,village:'Kothapally',district:'Nandyal',state:'Andhra Pradesh',prole:'All-rounder',bat:'Right-hand',bowl:'Right-arm medium',exp:3,matches:22,runs:640,wkts:18,videos:[],ach:'Man of the Series, village league 2025',verified:false,stage:1},
+{id:'c1',role:'coach',name:'Coach Suresh Reddy',email:'coach@demo.in',pass:'demo123',city:'Kurnool',district:'Kurnool',state:'Andhra Pradesh',exp:12,cert:'BCCI Level 2',mode:'Both',spec:'Batting',phone:'+91 90000 11111',fee:'Rs 500 / session',verified:true},
+{id:'s1',role:'scout',name:'Anil Sharma',email:'scout@demo.in',pass:'demo123',org:'Deccan Cricket Academy',verified:true},
+C('Coach Imran Khan','Hyderabad','Hyderabad','Telangana',9,'NCA Level 1','Both','Pace bowling','+91 90000 22222','Rs 800 / session'),
+C('Coach Lakshmi Narayan','Vijayawada','NTR','Andhra Pradesh',15,'BCCI Level 3','Offline','Spin bowling','+91 90000 33333','Rs 600 / session'),
+C('Coach Priya Singh','Pune','Pune','Maharashtra',7,'BCCI Level 1','Online','Women’s cricket, batting','+91 90000 44444','Rs 400 / session'),
+C('Coach Gopal Das','Kolkata','Kolkata','West Bengal',20,'BCCI Level 3','Both','Wicketkeeping','+91 90000 55555','Rs 700 / session'),
+P('Arjun Yadav',16,'Rampur','Anantapur','Andhra Pradesh','Bowler','Left-hand','Left-arm spin',2,18,120,31,'https://example.com/v1',true,2),
+P('Meena Kumari',15,'Salapur','Warangal','Telangana','Batsman','Right-hand','Off-break',2,15,410,4,'',true,1),
+P('Sai Teja',18,'Devarapalli','Kurnool','Andhra Pradesh','Wicketkeeper','Right-hand','-',4,30,780,0,'https://example.com/v2',true,3),
+P('Rohit Naik',17,'Chikkod','Belagavi','Karnataka','Bowler','Right-hand','Right-arm fast',3,25,90,44,'https://example.com/v3',false,2),
+P('Divya Patil',16,'Wadgaon','Satara','Maharashtra','All-rounder','Right-hand','Leg-break',3,20,350,22,'',false,1),
+P('Manoj Singh',19,'Sitapur','Sitapur','Uttar Pradesh','Batsman','Left-hand','-',5,40,1100,3,'https://example.com/v4',true,3)];
+var T=function(n,l,d,s,a,b,dl,v,c){return{id:uid(),name:n,level:l,district:d,state:s,minAge:a,maxAge:b,deadline:dl,venue:v,contact:c}};
+var ts=[T('Village Premier Cup','Local','Nandyal','Andhra Pradesh',12,19,'2027-01-15','Nandyal Municipal Ground','+91 98000 10001'),
+T('Kurnool District U-16 Trials','District','Kurnool','Andhra Pradesh',14,16,'2027-01-31','Kurnool Stadium','+91 98000 10002'),
+T('AP State U-19 Selections','State','Guntur','Andhra Pradesh',16,19,'2027-02-20','ACA Ground, Guntur','+91 98000 10003'),
+T('Telangana Gramin Cup','Local','Warangal','Telangana',12,25,'2027-01-10','Warangal Stadium','+91 98000 10004'),
+T('Hyderabad District U-19','District','Hyderabad','Telangana',16,19,'2027-02-05','Gymkhana Ground','+91 98000 10005'),
+T('Maharashtra Youth Cup','State','Pune','Maharashtra',15,19,'2027-03-01','MCA Stadium, Pune','+91 98000 10006'),
+T('Women’s Emerging Cup','National','Mumbai','Maharashtra',15,23,'2027-03-20','Wankhede Nets','+91 98000 10007'),
+T('National U-19 Talent Hunt','National','Delhi','Delhi',16,19,'2027-04-10','Feroz Shah Kotla','+91 98000 10008')];
+return{users:us,tours:ts,regs:[],reqs:[],notes:[{id:uid(),to:'p1',msg:'Welcome to CricketRise! Complete your profile and upload a video.',t:Date.now()}],short:[],me:null}}
+function load(){try{DB=JSON.parse(localStorage.getItem('cr7')||'null')}catch(e){DB=null}if(!DB)DB=seed()}
+function save(){try{localStorage.setItem('cr7',JSON.stringify(DB))}catch(e){}}
+function toast(m){var t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(function(){t.style.display='none'},2600)}
+function me(){return DB.users.find(function(u){return u.id===DB.me})}
+function note(to,m){DB.notes.push({id:uid(),to:to,msg:m,t:Date.now()})}
+function score(p){return Math.min(100,Math.round((p.matches||0)*1.5+(p.runs||0)/25+(p.wkts||0)*2+(p.videos||[]).length*6+(p.verified?10:0)))}
+function fd(f){var o={};new FormData(f).forEach(function(v,k){o[k]=v});return o}
+function go(p,t){cur=p;tab=t||'';render();window.scrollTo(0,0)}
+function stab(t){tab=t;render()}
+function opts(a,v){return a.map(function(x){return'<option'+(x===v?' selected':'')+'>'+esc(x)+'</option>'}).join('')}
+function states(){var s={};DB.users.forEach(function(u){if(u.state)s[u.state]=1});DB.tours.forEach(function(t){s[t.state]=1});return Object.keys(s).sort()}
+
+/* AUTH */
+function reg(e){e.preventDefault();var o=fd(e.target);o.email=o.email.trim().toLowerCase();
+if(DB.users.some(function(u){return u.email===o.email}))return toast('Email already registered'),false;
+var u={id:uid(),role:o.role,name:o.name,email:o.email,pass:o.pass,verified:false};
+if(u.role==='player'){Object.assign(u,{age:+o.age||16,village:o.village,district:o.district,state:o.state,prole:o.prole,bat:'Right-hand',bowl:'-',exp:0,matches:0,runs:0,wkts:0,videos:[],ach:'',stage:0})}
+if(u.role==='coach'){Object.assign(u,{city:o.district,district:o.district,state:o.state,exp:0,cert:'Not added',mode:'Both',spec:'General',phone:'',fee:''})}
+if(u.role==='scout'){u.org=o.village||'Independent'}
+DB.users.push(u);DB.me=u.id;note(u.id,'Welcome to CricketRise, '+u.name+'!');DB.users.filter(function(a){return a.role==='admin'}).forEach(function(a){note(a.id,'New '+u.role+' registered: '+u.name)});save();toast('Account created');go('dash','');return false}
+function login(e){e.preventDefault();var o=fd(e.target);var u=DB.users.find(function(x){return x.email===o.email.trim().toLowerCase()&&x.pass===o.pass});
+if(!u)return toast('Wrong email or password'),false;DB.me=u.id;save();go('dash','');return false}
+function logout(){DB.me=null;save();go('home')}
+function demo(em){var u=DB.users.find(function(x){return x.email===em});DB.me=u.id;save();go('dash','')}
+function resetDemo(){DB=seed();save();toast('Demo data reset');go('home')}
+
+/* LISTS */
+function coachList(){var q=(F.cq||'').toLowerCase(),m=F.cm||'',st=F.cs||'';
+var l=DB.users.filter(function(u){return u.role==='coach'&&(!st||u.state===st)&&(!m||u.mode===m||u.mode==='Both')&&(u.name+u.district+u.city+u.spec).toLowerCase().indexOf(q)>-1});
+var u=me();
+return l.length?l.map(function(c){return'<div class="card"><h3>'+esc(c.name)+(c.verified?' <span class="ok">✔</span>':'')+'</h3><div class="mut">'+esc(c.city)+', '+esc(c.district)+', '+esc(c.state)+'</div><p><span class="tag">'+esc(c.cert)+'</span><span class="tag">'+esc(c.exp)+' yrs</span><span class="tag">'+esc(c.mode)+'</span><span class="tag">'+esc(c.spec)+'</span></p><div class="mut">📞 '+esc(c.phone||'Request to get contact')+' · '+esc(c.fee)+'</div>'+(u&&u.role==='player'?'<div class="row" style="margin-top:10px"><select id="m'+c.id+'"><option>Offline</option><option>Online</option></select><button class="p" onclick="reqCoach(\''+c.id+'\')">Request session</button></div>':'<div class="mut" style="margin-top:8px">Login as a player to request coaching.</div>')+'</div>'}).join(''):'<p class="mut">No coaches found.</p>'}
+function reqCoach(cid){var u=me();var ex=DB.reqs.some(function(r){return r.pid===u.id&&r.cid===cid&&r.status==='Pending'});if(ex)return toast('Request already pending');
+DB.reqs.push({id:uid(),pid:u.id,cid:cid,mode:$('#m'+cid).value,status:'Pending'});note(cid,u.name+' requested a coaching session');save();toast('Request sent');}
+function eligible(t,u){return u&&u.age>=t.minAge&&u.age<=t.maxAge}
+function tourList(){var q=(F.tq||'').toLowerCase(),lv=F.tl||'',st=F.ts||'',near=F.tn;var u=me();
+var l=DB.tours.filter(function(t){return(!lv||t.level===lv)&&(!st||t.state===st)&&(t.name+t.district+t.venue).toLowerCase().indexOf(q)>-1&&(!near||!u||u.district===t.district||u.state===t.state)&&(!F.ta||!u||eligible(t,u))});
+return l.length?l.map(function(t){var rg=u&&DB.regs.some(function(r){return r.pid===u.id&&r.tid===t.id});
+return'<div class="card"><h3>'+esc(t.name)+'</h3><span class="tag">'+esc(t.level)+'</span><span class="tag">Age '+t.minAge+'–'+t.maxAge+'</span><div class="mut" style="margin-top:6px">📍 '+esc(t.venue)+', '+esc(t.district)+', '+esc(t.state)+'<br>⏰ Last date: '+esc(t.deadline)+'<br>📞 '+esc(t.contact)+'</div>'+(u&&u.role==='player'?'<p>'+(rg?'<span class="ok">✔ Registered</span>':'<button class="p" onclick="regTour(\''+t.id+'\')">Register</button>')+(eligible(t,u)?'':' <span class="mut">(age outside range)</span>')+'</p>':'<p class="mut">Login as a player to register.</p>')+'</div>'}).join(''):'<p class="mut">No tournaments match.</p>'}
+function regTour(tid){var u=me(),t=DB.tours.find(function(x){return x.id===tid});if(!eligible(t,u))return toast('Sorry, your age is outside this category');
+DB.regs.push({id:uid(),pid:u.id,tid:tid});note(u.id,'Registered for '+t.name+'. Good luck!');save();toast('Registered!');render()}
+function playerList(){var q=(F.pq||'').toLowerCase(),r=F.pr||'',a=+F.pa||0,s=me();
+var l=DB.users.filter(function(p){return p.role==='player'&&(!r||p.prole===r)&&(!a||p.age<=a)&&(p.name+p.district+p.village+p.state).toLowerCase().indexOf(q)>-1}).sort(function(x,y){return score(y)-score(x)});
+return l.length?l.map(function(p){var sl=DB.short.some(function(x){return x.sid===s.id&&x.pid===p.id});
+return'<div class="card"><h3>'+esc(p.name)+(p.verified?' <span class="ok">✔</span>':'')+'</h3><div class="mut">'+esc(p.village)+', '+esc(p.district)+', '+esc(p.state)+' · Age '+p.age+'</div><p><span class="tag">'+esc(p.prole)+'</span><span class="tag">'+esc(p.bat)+'</span><span class="tag">'+esc(p.bowl)+'</span></p><div class="mut">Matches '+p.matches+' · Runs '+p.runs+' · Wickets '+p.wkts+'</div><div class="row" style="margin:8px 0"><div class="bar"><i style="width:'+score(p)+'%"></i></div><b style="flex:none;min-width:0">'+score(p)+'/100</b></div>'+(p.videos.length?'<div class="mut">🎥 '+p.videos.map(function(v,i){return'<a style="color:var(--g)" target="_blank" rel="noopener" href="'+esc(v)+'">Video '+(i+1)+'</a>'}).join(' · ')+'</div>':'')+'<p><button class="'+(sl?'':'p')+'" onclick="toggleShort(\''+p.id+'\')">'+(sl?'Remove from shortlist':'Shortlist')+'</button></p></div>'}).join(''):'<p class="mut">No players found.</p>'}
+function toggleShort(pid){var s=me();var i=DB.short.findIndex(function(x){return x.sid===s.id&&x.pid===pid});if(i>-1)DB.short.splice(i,1);else{DB.short.push({sid:s.id,pid:pid});note(pid,'A scout ('+s.name+') shortlisted you!')}save();toast(i>-1?'Removed':'Shortlisted');render()}
+function filt(k,v,fn,id){F[k]=v;$(id).innerHTML=fn()}
+function fbox(k,fn,id){return function(){}}
+
+/* PAGES */
+var PG={};
+PG.home=function(){var pl=DB.stats.players,co=DB.stats.coaches;
+return'<div class="hero"><img src="/img/logo.svg" alt="CricketRise logo" style="height:90px"><h1>From Village to Professional Cricket</h1><p class="slogan">Talent Has No Boundaries. Every Village Deserves a Champion.</p><p>CricketRise connects village cricketers with coaches, tournaments, academies and scouts, so no talent goes unnoticed.</p><p><button class="p" onclick="go(\'login\',\'reg\')">Join as a player</button> <button onclick="go(\'road\')">See the career roadmap</button></p></div>'+
+'<div class="grid"><div class="card"><div class="big">'+pl+'</div>Players registered</div><div class="card"><div class="big">'+co+'</div>Coaches</div><div class="card"><div class="big">'+DB.tours.length+'</div>Tournaments</div></div>'+
+'<h2>Our three pillars</h2><div class="grid"><div class="card"><h3>🔍 Discover Talent</h3>Scouts and academies search players by district, age, role and performance.</div><div class="card"><h3>🏋️ Develop Talent</h3>Certified coaches and free training plans for batting, bowling, fielding and fitness.</div><div class="card"><h3>🏆 Create Opportunities</h3>Tournaments, academy trials and selections near your district.</div></div>'+
+'<h2>A player’s journey</h2><div class="card">'+['Register on CricketRise','Create your cricket profile','Select your role: Batsman, Bowler, All-rounder or Wicketkeeper','Add your batting or bowling video','Find nearby coaches','Discover eligible tournaments','Play matches','Get noticed by coaches and scouts','Receive guidance on district and state opportunities'].map(function(s,i){return'<div class="step" style="margin:8px 0"><div class="num">'+(i+1)+'</div><div style="align-self:center">'+s+'</div></div>'}).join('')+'</div>'+
+'<p class="mut">Try the demo: <a href="#" style="color:var(--g)" onclick="go(\'login\');return false">login page</a> has one-click demo accounts for player, coach, scout and admin.</p>'}
+PG.road=function(){return'<h2>🎯 Cricket Career Roadmap</h2><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(320px,1fr))">'+ROAD.map(function(r,i){return'<div class="card"><div class="step"><div class="num">'+(i+1)+'</div><h3 style="align-self:center">'+r[0]+'</h3></div><p><b>Eligibility:</b> '+r[1]+'</p><p><b>Selection:</b> '+r[2]+'</p><p><b>Preparation:</b> '+r[3]+'</p></div>'}).join('')+'</div>'}
+PG.coaches=function(){return'<h2>👨‍🏫 Find a Cricket Coach</h2><div class="row"><input placeholder="Search name, district, speciality" oninput="filt(\'cq\',this.value,coachList,\'#cl\')"><select onchange="filt(\'cs\',this.value,coachList,\'#cl\')"><option value="">All states</option>'+opts(states())+'</select><select onchange="filt(\'cm\',this.value,coachList,\'#cl\')"><option value="">Online or offline</option><option>Online</option><option>Offline</option></select></div><div class="grid" id="cl">'+coachList()+'</div>'}
+PG.tours=function(){var u=me();return'<h2>🏆 Tournaments and Matches</h2><div class="row"><input placeholder="Search tournament or place" oninput="filt(\'tq\',this.value,tourList,\'#tl\')"><select onchange="filt(\'ts\',this.value,tourList,\'#tl\')"><option value="">All states</option>'+opts(states())+'</select><select onchange="filt(\'tl\',this.value,tourList,\'#tl\')"><option value="">All levels</option>'+opts(['Local','District','State','National'])+'</select></div>'+(u&&u.role==='player'?'<div class="row" style="margin-top:8px"><label style="margin:0"><input type="checkbox" style="width:auto" onchange="F.tn=this.checked;$(\'#tl\').innerHTML=tourList()"> Near me (my district or state)</label><label style="margin:0"><input type="checkbox" style="width:auto" onchange="F.ta=this.checked;$(\'#tl\').innerHTML=tourList()"> Only for my age</label></div>':'')+'<div class="grid" id="tl">'+tourList()+'</div>'}
+PG.train=function(){return'<h2>📚 Training and Development</h2><div class="tabs">'+Object.keys(TRAIN).map(function(k){return'<button class="'+(k===TS?'on':'')+'" onclick="TS=\''+k+'\';render()">'+k+'</button>'}).join('')+'</div><div class="grid">'+TRAIN[TS].map(function(l){return'<div class="card"><h3>'+l[0]+'</h3><ol>'+l.slice(1).map(function(x){return'<li>'+x+'</li>'}).join('')+'</ol></div>'}).join('')+'</div>'}
+PG.login=function(){var r=tab==='reg';
+var demos='<div class="card"><h3>Quick demo login</h3><div class="row"><button onclick="demo(\'player@demo.in\')">Player</button><button onclick="demo(\'coach@demo.in\')">Coach</button><button onclick="demo(\'scout@demo.in\')">Scout</button><button onclick="demo(\'admin@cricketrise.in\')">Admin</button></div><p class="mut">Password for all demo accounts: demo123 (admin: admin123)</p></div>';
+if(!r)return'<h2>Login</h2><div class="grid"><div class="card"><form onsubmit="return login(event)"><label>Email</label><input name="email" type="email" required><label>Password</label><input name="pass" type="password" required><p><button class="p">Login</button> <button type="button" onclick="go(\'login\',\'reg\')">Create account</button></p></form></div>'+demos+'</div>';
+return'<h2>Create your account</h2><div class="card"><form class="f" onsubmit="return reg(event)"><div><label>I am a</label><select name="role" id="rr" onchange="rolechg()"><option value="player">Player</option><option value="coach">Coach</option><option value="scout">Scout</option></select></div><div><label>Full name</label><input name="name" required></div><div><label>Email</label><input name="email" type="email" required></div><div><label>Password</label><input name="pass" type="password" minlength="6" required></div><div class="pf"><label>Age</label><input name="age" type="number" min="8" max="40" value="16"></div><div class="pf"><label>Village</label><input name="village"></div><div><label>District</label><input name="district"></div><div><label>State</label><input name="state" value="Andhra Pradesh"></div><div class="pf"><label>Playing role</label><select name="prole">'+opts(ROLES)+'</select></div><p class="w"><button class="p">Register</button> <button type="button" onclick="go(\'login\')">I have an account</button></p></form></div>'}
+function rolechg(){var v=$('#rr').value;document.querySelectorAll('.pf').forEach(function(d){d.style.display=v==='player'?'':'none'})}
+
+/* DASHBOARDS */
+function tabs(l,d){tab=tab||d;return'<div class="tabs">'+l.map(function(t){return'<button class="'+(t[0]===tab?'on':'')+'" onclick="stab(\''+t[0]+'\')">'+t[1]+'</button>'}).join('')+'</div>'}
+function nlist(u){var n=DB.notes.filter(function(x){return x.to===u.id}).sort(function(a,b){return b.t-a.t}).slice(0,8);return n.length?n.map(function(x){return'<div class="mut" style="margin:6px 0">🔔 '+esc(x.msg)+'</div>'}).join(''):'<div class="mut">No notifications yet.</div>'}
+PG.dash=function(){var u=me();if(!u)return PG.login();return'<h2>Welcome, '+esc(u.name)+' <span class="tag">'+u.role+'</span></h2>'+DASH[u.role](u)}
+var DASH={};
+DASH.player=function(u){var h=tabs([['ov','Overview'],['pr','My Profile'],['nb','Nearby Opportunities']],'ov');
+if(tab==='pr')return h+'<div class="card"><form class="f" onsubmit="return savePlayer(event)"><div><label>Name</label><input name="name" value="'+esc(u.name)+'"></div><div><label>Age</label><input name="age" type="number" value="'+u.age+'"></div><div><label>Village</label><input name="village" value="'+esc(u.village)+'"></div><div><label>District</label><input name="district" value="'+esc(u.district)+'"></div><div><label>State</label><input name="state" value="'+esc(u.state)+'"></div><div><label>Playing role</label><select name="prole">'+opts(ROLES,u.prole)+'</select></div><div><label>Batting style</label><select name="bat">'+opts(['Right-hand','Left-hand'],u.bat)+'</select></div><div><label>Bowling style</label><input name="bowl" value="'+esc(u.bowl)+'"></div><div><label>Years of experience</label><input name="exp" type="number" value="'+u.exp+'"></div><div><label>Matches played</label><input name="matches" type="number" value="'+u.matches+'"></div><div><label>Total runs</label><input name="runs" type="number" value="'+u.runs+'"></div><div><label>Wickets</label><input name="wkts" type="number" value="'+u.wkts+'"></div><div class="w"><label>Achievements</label><textarea name="ach" rows="2">'+esc(u.ach)+'</textarea></div><div class="w"><label>Career stage</label><select name="stage">'+STAGES.map(function(s,i){return'<option value="'+i+'"'+(i===u.stage?' selected':'')+'>'+s+'</option>'}).join('')+'</select></div><p class="w"><button class="p">Save profile</button></p></form></div><div class="card" style="margin-top:14px"><h3>🎥 Performance videos</h3><p class="mut">Upload a video file (max 50 MB) or paste a YouTube or Drive link.</p>'+u.videos.map(function(v,i){return'<div class="row"><a style="color:var(--g)" target="_blank" rel="noopener" href="'+esc(v)+'">'+esc(v)+'</a><button class="d" style="flex:none" onclick="delVideo('+i+')">Remove</button></div>'}).join('')+'<form class="row" onsubmit="return addVideo(event)"><input name="file" type="file" accept="video/*"><input name="url" type="url" placeholder="or paste a link https://..."><button class="p" style="flex:none">Add video</button></form></div>';
+if(tab==='nb'){var l=DB.tours.filter(function(t){return t.district===u.district||t.state===u.state});var ac=DB.users.filter(function(c){return c.role==='coach'&&(c.district===u.district||c.state===u.state)});
+return h+'<h3>Tournaments near '+esc(u.district)+'</h3><div class="grid">'+(l.length?l.map(function(t){return'<div class="card"><h3>'+esc(t.name)+'</h3><span class="tag">'+t.level+'</span><span class="tag">Age '+t.minAge+'–'+t.maxAge+'</span><div class="mut">'+esc(t.venue)+' · Last date '+esc(t.deadline)+'</div><p class="'+(eligible(t,u)?'ok':'mut')+'">'+(eligible(t,u)?'✔ You are eligible':'Age not eligible')+'</p></div>'}).join(''):'<p class="mut">No tournaments in your area yet. Check all tournaments.</p>')+'</div><h3>Coaches near you</h3><div class="grid">'+(ac.length?ac.map(function(c){return'<div class="card"><h3>'+esc(c.name)+'</h3><div class="mut">'+esc(c.city)+' · '+esc(c.spec)+'</div></div>'}).join(''):'<p class="mut">No coaches nearby. Try online coaching.</p>')+'</div><p><button onclick="go(\'coaches\')">All coaches</button> <button onclick="go(\'tours\')">All tournaments</button></p>';
+var s=score(u),myr=DB.reqs.filter(function(r){return r.pid===u.id}),mg=DB.regs.filter(function(r){return r.pid===u.id});
+return h+'<div class="grid"><div class="card"><h3>🏆 Talent Scorecard</h3><div class="big">'+s+'/100</div><div class="bar"><i style="width:'+s+'%"></i></div><p class="mut">Matches '+u.matches+' · Runs '+u.runs+' · Wickets '+u.wkts+' · Videos '+u.videos.length+(u.verified?' · Verified ✔':' · Not verified yet')+'</p></div><div class="card"><h3>🎯 Career progress</h3><div class="bar"><i style="width:'+Math.round((u.stage+1)/7*100)+'%"></i></div><p>Now: <b>'+STAGES[u.stage]+'</b></p><p class="mut">Next: '+(STAGES[u.stage+1]||'You are at the top level!')+'</p><button onclick="go(\'road\')">View roadmap</button></div><div class="card"><h3>🔔 Notifications</h3>'+nlist(u)+'</div></div><h3>My coaching requests</h3><div class="grid">'+(myr.length?myr.map(function(r){var c=DB.users.find(function(x){return x.id===r.cid});return'<div class="card">'+esc(c?c.name:'Coach')+'<br><span class="tag">'+r.mode+'</span><span class="tag">'+r.status+'</span></div>'}).join(''):'<p class="mut">No requests yet. <a href="#" style="color:var(--g)" onclick="go(\'coaches\');return false">Find a coach</a></p>')+'</div><h3>My tournaments</h3><div class="grid">'+(mg.length?mg.map(function(r){var t=DB.tours.find(function(x){return x.id===r.tid});return'<div class="card">'+esc(t?t.name:'')+'<br><span class="mut">'+esc(t?t.deadline:'')+'</span></div>'}).join(''):'<p class="mut">Not registered for any tournament yet.</p>')+'</div>'};
+function savePlayer(e){e.preventDefault();var o=fd(e.target),u=me();['age','exp','matches','runs','wkts','stage'].forEach(function(k){o[k]=Math.max(0,+o[k]||0)});Object.assign(u,o);save();toast('Profile saved');render();return false}
+function addVideo(e){e.preventDefault();var u=me();u.videos.push(fd(e.target).v);note(u.id,'Video added. Scouts can now see it.');save();toast('Video added');render();return false}
+function delVideo(i){me().videos.splice(i,1);save();render()}
+DASH.coach=function(u){var h=tabs([['rq','Session Requests'],['ls','My Listing']],'rq');
+if(tab==='ls')return h+'<div class="card"><form class="f" onsubmit="return saveCoach(event)"><div><label>Name</label><input name="name" value="'+esc(u.name)+'"></div><div><label>City</label><input name="city" value="'+esc(u.city)+'"></div><div><label>District</label><input name="district" value="'+esc(u.district)+'"></div><div><label>State</label><input name="state" value="'+esc(u.state)+'"></div><div><label>Experience (years)</label><input name="exp" type="number" value="'+u.exp+'"></div><div><label>Qualification</label><input name="cert" value="'+esc(u.cert)+'"></div><div><label>Mode</label><select name="mode">'+opts(['Online','Offline','Both'],u.mode)+'</select></div><div><label>Speciality</label><input name="spec" value="'+esc(u.spec)+'"></div><div><label>Phone</label><input name="phone" value="'+esc(u.phone)+'"></div><div><label>Fee</label><input name="fee" value="'+esc(u.fee)+'"></div><p class="w"><button class="p">Save listing</button></p></form></div>';
+var r=DB.reqs.filter(function(x){return x.cid===u.id});
+return h+'<div class="grid"><div class="card"><h3>🔔 Notifications</h3>'+nlist(u)+'</div></div><div class="grid">'+(r.length?r.map(function(x){var p=DB.users.find(function(y){return y.id===x.pid});return'<div class="card"><h3>'+esc(p?p.name:'Player')+'</h3><div class="mut">'+esc(p?p.village+', '+p.district:'')+' · Age '+(p?p.age:'')+'</div><span class="tag">'+x.mode+'</span><span class="tag">'+x.status+'</span>'+(x.status==='Pending'?'<p class="row"><button class="p" onclick="reply(\''+x.id+'\',\'Accepted\')">Accept</button><button class="d" onclick="reply(\''+x.id+'\',\'Declined\')">Decline</button></p>':'')+'</div>'}).join(''):'<p class="mut">No session requests yet.</p>')+'</div>'};
+function saveCoach(e){e.preventDefault();var o=fd(e.target);o.exp=+o.exp||0;Object.assign(me(),o);save();toast('Listing saved');return false}
+function reply(id,s){var r=DB.reqs.find(function(x){return x.id===id});r.status=s;note(r.pid,me().name+' '+s.toLowerCase()+' your coaching request');save();render()}
+DASH.scout=function(u){var h=tabs([['ds','Discover Players'],['sl','Shortlist']],'ds');
+if(tab==='sl'){var l=DB.short.filter(function(x){return x.sid===u.id}).map(function(x){return DB.users.find(function(p){return p.id===x.pid})}).filter(Boolean);
+return h+'<div class="grid">'+(l.length?l.map(function(p){return'<div class="card"><h3>'+esc(p.name)+'</h3><div class="mut">'+esc(p.district)+', '+esc(p.state)+' · '+esc(p.prole)+' · Score '+score(p)+'</div><p><button class="d" onclick="toggleShort(\''+p.id+'\')">Remove</button></p></div>'}).join(''):'<p class="mut">No players shortlisted yet.</p>')+'</div>'}
+return h+'<div class="row"><input placeholder="Search name, village, district, state" oninput="filt(\'pq\',this.value,playerList,\'#pl\')"><select onchange="filt(\'pr\',this.value,playerList,\'#pl\')"><option value="">All roles</option>'+opts(ROLES)+'</select><select onchange="filt(\'pa\',this.value,playerList,\'#pl\')"><option value="">Any age</option><option value="15">Up to 15</option><option value="17">Up to 17</option><option value="19">Up to 19</option></select></div><div class="grid" id="pl">'+playerList()+'</div>'};
+DASH.admin=function(u){var h=tabs([['rp','Reports'],['us','Users'],['tr','Tournaments']],'rp');
+var cnt=function(r){return DB.users.filter(function(x){return x.role===r}).length};
+if(tab==='us')return h+'<div class="card tw"><table><tr><th>Name</th><th>Role</th><th>Email</th><th>District</th><th>Verified</th><th></th></tr>'+DB.users.filter(function(x){return x.role!=='admin'}).map(function(x){return'<tr><td>'+esc(x.name)+'</td><td>'+x.role+'</td><td>'+esc(x.email)+'</td><td>'+esc(x.district||'-')+'</td><td>'+(x.verified?'✔':'No')+'</td><td><button onclick="verify(\''+x.id+'\')">'+(x.verified?'Unverify':'Verify')+'</button> <button class="d" onclick="delUser(\''+x.id+'\')">Delete</button></td></tr>'}).join('')+'</table></div>';
+if(tab==='tr')return h+'<div class="card"><h3>Add tournament</h3><form class="f" onsubmit="return addTour(event)"><div><label>Name</label><input name="name" required></div><div><label>Level</label><select name="level">'+opts(['Local','District','State','National'])+'</select></div><div><label>District</label><input name="district" required></div><div><label>State</label><input name="state" required></div><div><label>Min age</label><input name="minAge" type="number" value="12"></div><div><label>Max age</label><input name="maxAge" type="number" value="19"></div><div><label>Last date</label><input name="deadline" type="date" required></div><div><label>Venue</label><input name="venue" required></div><div><label>Contact</label><input name="contact"></div><p class="w"><button class="p">Add</button></p></form></div><div class="card tw" style="margin-top:14px"><table><tr><th>Name</th><th>Level</th><th>Place</th><th>Registrations</th><th></th></tr>'+DB.tours.map(function(t){return'<tr><td>'+esc(t.name)+'</td><td>'+t.level+'</td><td>'+esc(t.district)+'</td><td>'+DB.regs.filter(function(r){return r.tid===t.id}).length+'</td><td><button class="d" onclick="delTour(\''+t.id+'\')">Delete</button></td></tr>'}).join('')+'</table></div>';
+return h+'<div class="grid"><div class="card"><div class="big">'+cnt('player')+'</div>Players ('+DB.users.filter(function(x){return x.role==='player'&&x.verified}).length+' verified)</div><div class="card"><div class="big">'+cnt('coach')+'</div>Coaches</div><div class="card"><div class="big">'+cnt('scout')+'</div>Scouts</div><div class="card"><div class="big">'+DB.tours.length+'</div>Tournaments</div><div class="card"><div class="big">'+DB.regs.length+'</div>Tournament registrations</div><div class="card"><div class="big">'+DB.reqs.length+'</div>Coaching requests</div><div class="card"><div class="big">'+DB.short.length+'</div>Scout shortlists</div></div><div class="card"><h3>🔔 Platform activity</h3>'+nlist(u)+'</div>'};
+function verify(id){var x=DB.users.find(function(y){return y.id===id});x.verified=!x.verified;if(x.verified)note(id,'Your profile is now verified ✔');save();render()}
+function delUser(id){DB.users=DB.users.filter(function(x){return x.id!==id});save();render()}
+function addTour(e){e.preventDefault();var o=fd(e.target);o.id=uid();o.minAge=+o.minAge;o.maxAge=+o.maxAge;DB.tours.push(o);DB.users.filter(function(p){return p.role==='player'&&(p.district===o.district||p.state===o.state)}).forEach(function(p){note(p.id,'New tournament near you: '+o.name)});save();toast('Tournament added');render();return false}
+function delTour(id){DB.tours=DB.tours.filter(function(t){return t.id!==id});save();render()}
+
+/* SHELL */
+function render(){var u=me();var items=[['home','Home'],['road','Roadmap'],['coaches','Coaches'],['tours','Tournaments'],['train','Training']];
+$('#nav').innerHTML=items.map(function(i){return'<button class="'+(cur===i[0]?'on':'')+'" onclick="go(\''+i[0]+'\')">'+i[1]+'</button>'}).join('')+(u?'<button class="'+(cur==='dash'?'on':'')+'" onclick="go(\'dash\')">Dashboard</button><button onclick="logout()">Logout</button>':'<button class="p" onclick="go(\'login\')">Login</button>');
+$('#app').innerHTML=PG[cur]();if(cur==='login'&&tab==='reg')rolechg()}
+</script>
+<script src="/app.js"></script>
+</body>
+</html>
